@@ -26,8 +26,6 @@ import msn.weather_app.util.parser.*;
  * Contiene i dati relativi al meteo e alle città esistenti
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  * 
  */
 
@@ -48,12 +46,14 @@ public class DatabaseClass {
 	 */
 	private static ArrayList<RecordMeteo> meteoData = new ArrayList<RecordMeteo>();
 	/**
-	 * costruisce l'ArrayList metadata
+	 * Costruisce (una sola volta) e restituisce l'ArrayList metadata
 	 * @return metadata stesso
 	 * @see msn.weather_app.model.Metadata
 	 */
 	public static ArrayList<Metadata> getMetadata(){
-		
+
+		if(!metadata.isEmpty()) return metadata;
+
 		metadata.add(new Metadata("city","Città","City"));
 		metadata.add(new Metadata("name","Nome/i della/e città","String"));
 		metadata.add(new Metadata("coord","Coordinate della città","Coord"));
@@ -190,15 +190,14 @@ public class DatabaseClass {
 	 * 
 	 */
 	public static void save() {
-		try {
-			BufferedWriter out =new BufferedWriter (new FileWriter("config/meteo.data.json")) ;
-			JSONArray newarray = new JSONArray();
-			
-			for(RecordMeteo element :meteoData) {
-				newarray.put(element.toJSONObject()); 
-			}
+		JSONArray newarray = new JSONArray();
+
+		for(RecordMeteo element :meteoData) {
+			newarray.put(element.toJSONObject());
+		}
+
+		try(BufferedWriter out = new BufferedWriter(new FileWriter("config/meteo.data.json"))) {
 			out.write(newarray.toString());
-			out.close();
 		}catch(IOException e) {
 			System.out.println("I/O error\n" + e);
 		}

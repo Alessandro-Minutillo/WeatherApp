@@ -23,8 +23,6 @@ import msn.weather_app.exception.CoordException;
  * Implementazione della classe OpenWeatherService
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class OpenWeatherService {
@@ -38,10 +36,8 @@ public class OpenWeatherService {
 	 */
 	
 	private static void setUrl(String lat, String lon) {
-		try {
-			BufferedReader fin = new BufferedReader(new FileReader("config/configuration.json"));
-			String data = fin.readLine();			
-			fin.close();
+		try(BufferedReader fin = new BufferedReader(new FileReader("config/configuration.json"))) {
+			String data = fin.readLine();
 			JSONObject top =new JSONObject(data);
 			url=top.getString("site")+top.getString("unit");
 			url=url+"&lat="+lat+"&lon="+lon+"&appid="+top.getString("apikey");
@@ -68,14 +64,11 @@ public class OpenWeatherService {
 	 * @see msn.weather_app.model.RecordMeteo
 	 */
 	public static RecordMeteo APICall (String lat, String lon) throws CoordException {
-	
-	
-		JSONObject ret=new JSONObject();
-		String file = new String ();
+
 		RecordMeteo rec=new RecordMeteo();
-		
+
 		try {
-			
+
 		double latitudine=Double.parseDouble(lat);
 		double longitudine=Double.parseDouble(lon);
 		Coord coord = new Coord(latitudine, longitudine);
@@ -85,16 +78,18 @@ public class OpenWeatherService {
 		connection.setRequestMethod("GET");
 		connection.setConnectTimeout(5000);
 		connection.connect();
-		
-		String app= new String ();
-		BufferedReader in =new BufferedReader(new InputStreamReader(connection.getInputStream()));
-		 while( (app=in.readLine())!=null ) {
-			 file+=app;
-		 }
-		 
-		 ret = new JSONObject(file);
-		 rec = ParserMeteo.JSONtoMeteo(ret);
-		 
+
+		StringBuilder file = new StringBuilder();
+		try(BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
+			String app;
+			while( (app=in.readLine())!=null ) {
+				file.append(app);
+			}
+		}
+
+		JSONObject ret = new JSONObject(file.toString());
+		rec = ParserMeteo.JSONtoMeteo(ret);
+
 		}
 		catch(MalformedURLException e) {
 			e.printStackTrace();

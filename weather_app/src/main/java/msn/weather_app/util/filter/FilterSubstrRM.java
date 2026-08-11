@@ -12,8 +12,6 @@ import msn.weather_app.model.RecordMeteo;
  * sottostringa o le sottostringhe inserite come parametri di ricerca
  *
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class FilterSubstrRM extends Filter<RecordMeteo>{

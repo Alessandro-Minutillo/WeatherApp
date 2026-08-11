@@ -16,8 +16,6 @@ import msn.weather_app.util.filter.FilterFreq;
 /** Classe che implementa metodi per il calcolo delle statistiche
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  * 
  * 
  */

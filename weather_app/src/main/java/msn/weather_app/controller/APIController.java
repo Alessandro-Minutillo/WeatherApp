@@ -28,8 +28,6 @@ import org.springframework.web.bind.annotation.RequestParam;
  * In questa classe sono definiti tutti i possbili metodi GET e POST 
  * della nostra SpringBootApp
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 @RestController
@@ -90,9 +88,10 @@ public class APIController {
 	public HashMap<String,ArrayList<RecordMeteo>> getMeteoFiltered(@RequestBody String body){
 		TimeData.NOW = System.currentTimeMillis()/1000;
 		try {
-			Filter<RecordMeteo> filter = ParserFilter.getFilter(new JSONObject(body));
+			JSONObject json = new JSONObject(body);
+			Filter<RecordMeteo> filter = ParserFilter.getFilter(json);
 			ArrayList<RecordMeteo> sample = DatabaseClass.getSearchedRecord(filter);
-			return DatabaseClass.freqDiv(sample, new JSONObject(body));
+			return DatabaseClass.freqDiv(sample, json);
 		}
 		catch(JSONException e) {
 			System.out.println("Malformed JSONObject: returning empty data\n" + e);
@@ -140,9 +139,10 @@ public class APIController {
 	public HashMap<String, HashMap<String,Double> > getStatsTempFiltered(@RequestBody String body){
 		TimeData.NOW = System.currentTimeMillis()/1000;
 		try {
-			Filter<RecordMeteo> filter = ParserFilter.getFilter(new JSONObject(body));
+			JSONObject json = new JSONObject(body);
+			Filter<RecordMeteo> filter = ParserFilter.getFilter(json);
 			ArrayList<RecordMeteo> sample = DatabaseClass.getSearchedRecord(filter);
-			return StatsCalculator.calc(sample, "temp", new JSONObject(body));
+			return StatsCalculator.calc(sample, "temp", json);
 		}
 		catch(JSONException e) {
 			System.out.println("Malformed JSONObject: returning empty stats\n" + e);
@@ -164,9 +164,10 @@ public class APIController {
 	public HashMap<String, HashMap<String,Double> > getStatsPressFiltered(@RequestBody String body){
 		TimeData.NOW = System.currentTimeMillis()/1000;
 		try {
-			Filter<RecordMeteo> filter = ParserFilter.getFilter(new JSONObject(body));
+			JSONObject json = new JSONObject(body);
+			Filter<RecordMeteo> filter = ParserFilter.getFilter(json);
 			ArrayList<RecordMeteo> sample = DatabaseClass.getSearchedRecord(filter);
-			return StatsCalculator.calc(sample, "press", new JSONObject(body));
+			return StatsCalculator.calc(sample, "press", json);
 		}
 		catch(JSONException e) {
 			System.out.println("Malformed JSONObject: returning empty stats\n" + e);

@@ -9,8 +9,6 @@ package msn.weather_app;
  * city.list.min.json, opportunamente trattati mediante la procedura di parsing 
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 import static org.junit.jupiter.api.Assertions.*;
 

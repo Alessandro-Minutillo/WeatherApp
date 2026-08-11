@@ -6,8 +6,6 @@ package msn.weather_app.exception;
  * Eccezione che si verifica quando ci sono errori relativi ai campioni meteo
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 

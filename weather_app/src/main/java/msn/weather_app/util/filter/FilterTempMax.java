@@ -10,8 +10,6 @@ import msn.weather_app.model.RecordMeteo;
  * inserito come parametro di ricerca
  *
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class FilterTempMax extends Filter<RecordMeteo>{

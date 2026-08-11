@@ -5,8 +5,6 @@ package msn.weather_app.model;
  * Rappresenta un intervallo numerico
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 public class Range{
 	/**

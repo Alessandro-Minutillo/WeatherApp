@@ -9,8 +9,6 @@ import org.json.JSONObject;
  * Temperatura corrente, temperatura minima, temperatura massima e temperatura percepita
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class Temp {

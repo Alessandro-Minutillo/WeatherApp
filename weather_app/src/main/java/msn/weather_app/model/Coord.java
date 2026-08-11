@@ -10,8 +10,6 @@ import msn.weather_app.exception.CoordException;
  * Rappresenta una coppia di coordinate (double) geografiche
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class Coord {

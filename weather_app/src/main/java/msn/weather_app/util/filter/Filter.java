@@ -7,8 +7,6 @@ import java.util.function.Predicate;
  * Classe generica che implementa un filtro avente come unico attributo un oggetto di tipo Predicate
  *  
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class Filter<T>{

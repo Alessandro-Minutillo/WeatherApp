@@ -9,8 +9,6 @@ import msn.weather_app.model.City;
  * sottrostringa come parametro di ricerca
  *  
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class FilterSubstrC extends Filter<City>{

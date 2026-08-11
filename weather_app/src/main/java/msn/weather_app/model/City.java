@@ -8,8 +8,6 @@ import org.json.JSONObject;
 	 * Rappresenta una città
 	 *  
 	 * @author Alessandro Minutillo
-	 * @author Vito Scaraggi
-	 * @author Davide Nunin
 	 */
 public class City {
 	/**

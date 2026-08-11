@@ -12,8 +12,6 @@ import msn.weather_app.model.RecordMeteo;
  * seleziona tutti i RecordMeteo che corrispondono al periodo inserito come parametro di ricerca
  *  
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 

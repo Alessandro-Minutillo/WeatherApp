@@ -9,8 +9,6 @@ import msn.weather_app.database.DatabaseClass;
  * Implementazione della classe WeatherAppApplication
  *  
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 @SpringBootApplication

@@ -20,8 +20,6 @@ import msn.weather_app.model.RecordMeteo;
  * Implementazione dello Scheduler
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 @Component
@@ -32,10 +30,8 @@ public class Scheduler {
 	 */
 	public static ArrayList<City> readSample() {
 		String text = "";
-		try {
-			BufferedReader fin = new BufferedReader(new FileReader("config/CitiesToSample.json"));
-			text= fin.readLine();
-			fin.close();
+		try(BufferedReader fin = new BufferedReader(new FileReader("config/CitiesToSample.json"))) {
+			text = fin.readLine();
 		}
 		catch(FileNotFoundException e) {
 			System.out.println("File not found\n" + e);

@@ -9,8 +9,6 @@ import org.json.JSONObject;
  * il meteo di una città
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class RecordMeteo {
@@ -51,6 +49,7 @@ public class RecordMeteo {
 		this.city = city;
 	}
 	
+	// costruttore vuoto, usato dal parsing per poi popolare i campi coi setter
 	public RecordMeteo() {}
 	
 	/**

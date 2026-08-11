@@ -15,8 +15,6 @@ import java.util.ArrayList;
 /**
  * Classe contenente tutti i metodi per il parsing del file city.list.min.json
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  * 
  */
 public class ParserCity implements Parser<City>{
@@ -29,14 +27,11 @@ public class ParserCity implements Parser<City>{
 		
 		ArrayList<City> cityList = new ArrayList<City>();
 		
-		try {
-			
-			BufferedReader fin = new BufferedReader(new FileReader("config/city.list.min.json"));
-			String data = fin.readLine();			
-			fin.close();
-			
+		try(BufferedReader fin = new BufferedReader(new FileReader("config/city.list.min.json"))) {
+
+			String data = fin.readLine();
 			JSONArray v = new JSONArray(data);
-			
+
 			for(int i=0;i<v.length();i++) {
 				JSONObject top = (JSONObject) v.get(i);
 				City city = mkCity(top);

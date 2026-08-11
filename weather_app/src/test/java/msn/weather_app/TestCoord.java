@@ -8,8 +8,6 @@ package msn.weather_app;
  * l'eccezione CoordException, da noi opportunamente creata
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,7 +34,7 @@ class TestCoord {
 	void tearDown() throws Exception {
 	}
 	/**
-	 * Mediante assertThrows vado a vedere se l'eccezione CoordException Ã¨ stata opportunamente lanciata
+	 * Mediante assertThrows vado a vedere se l'eccezione CoordException è stata opportunamente lanciata
 	 * e successivamente mediante assertEquals confronto se i due messaggi di errore coincidono
 	 * @see msn.weather_app.model.Coord#validate() throws CoordException
 	 */

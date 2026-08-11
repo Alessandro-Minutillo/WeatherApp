@@ -11,8 +11,6 @@ import msn.weather_app.util.filter.*;
  * 
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  *
  */
 public class ParserFilter {
@@ -66,7 +64,7 @@ public class ParserFilter {
 				}
 				
 				if(temp.has("max")) {
-					JSONObject max = temp.getJSONObject("cur");
+					JSONObject max = temp.getJSONObject("max");
 					double from = max.getDouble("from");
 					double to = max.getDouble("to");
 					Range range = new Range(from,to);

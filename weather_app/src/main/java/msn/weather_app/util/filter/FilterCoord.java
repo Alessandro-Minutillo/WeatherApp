@@ -12,8 +12,6 @@ import msn.weather_app.model.RecordMeteo;
  * inseriti come parametri di ricerca
  *  
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class FilterCoord extends Filter<RecordMeteo>{

@@ -19,8 +19,6 @@ import msn.weather_app.model.Temp;
  * Contiene i metodi usati per il parsing del file meteo.data.json
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 public class ParserMeteo implements Parser<RecordMeteo>{
 	
@@ -32,13 +30,9 @@ public ArrayList<RecordMeteo> load() {
 		
 		ArrayList<RecordMeteo> meteoData = new ArrayList<RecordMeteo>();
 		
-		try {
-			
-			
-			BufferedReader fin = new BufferedReader(new FileReader("config/meteo.data.json"));
+		try(BufferedReader fin = new BufferedReader(new FileReader("config/meteo.data.json"))) {
+
 			String data = fin.readLine();
-			
-			fin.close();
 			JSONArray v = new JSONArray(data);
 			
 			for(int i=0;i<v.length();i++) {

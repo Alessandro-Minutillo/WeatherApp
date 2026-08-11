@@ -11,8 +11,6 @@ import msn.weather_app.model.RecordMeteo;
  *
  *
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class FilterTempMin extends Filter<RecordMeteo>{

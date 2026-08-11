@@ -5,8 +5,6 @@ package msn.weather_app.model;
  * Rappresenta la struttura dei metadata del progetto
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 public class Metadata {
 
@@ -15,6 +13,7 @@ public class Metadata {
 	private String type;
 	
 	/**
+	 * Costruttore: crea una voce di metadata (alias, descrizione, tipo)
 	 * @param alias
 	 * @param sourceField
 	 * @param type

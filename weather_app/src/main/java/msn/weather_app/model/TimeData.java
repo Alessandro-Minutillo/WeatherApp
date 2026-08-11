@@ -5,8 +5,6 @@ package msn.weather_app.model;
  * Contiene alcune informazioni relative al tempo
  * 
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class TimeData {

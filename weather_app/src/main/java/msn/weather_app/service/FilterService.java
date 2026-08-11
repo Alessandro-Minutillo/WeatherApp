@@ -17,8 +17,6 @@ import msn.weather_app.util.filter.Filter;
  * Classe generica che applica un filtro a un ArrayList
  *
  * @author Alessandro Minutillo 
- * @author Vito Scaraggi
- * @author Davide Nunin
  */
 
 public class FilterService<T> {
